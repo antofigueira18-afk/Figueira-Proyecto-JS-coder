@@ -11,8 +11,10 @@ let stocks = [6, 10, 2, 5, 0];
 productos.push("gorra heineken", "gorra broker");
 stocks.push(8, 12);
 
-productos.pop();
+let productoEliminado = productos.pop();
 stocks.pop();
+
+console.log("Se ha eliminado el elemento: " + productoEliminado);
 
 productos.unshift("camisa snorx", "camisa boxy fire");
 stocks.unshift(15, 20);
@@ -20,8 +22,17 @@ stocks.unshift(15, 20);
 productos.shift();
 stocks.shift();
 
-console.log(productos);
+productos.splice(4, 1, "pantalon wide");
+
 console.log(stocks);
+
+function mostrarProductos() {
+  for (const producto of productos) {
+    console.log("Producto: " + producto);
+  }
+}
+
+mostrarProductos();
 
 let precio;
 let continuarComprando = "si";
@@ -45,7 +56,7 @@ while (continuarComprando === "si") {
   let productoExiste = productos.includes(compra);
 
   switch (compra) {
-     case "camisa boxy fire":
+    case "camisa boxy fire":
       precio = 33000;
       alert("Seleccionaste Camisa Boxy Fire. Precio: $" + precio);
       break;
@@ -61,15 +72,15 @@ while (continuarComprando === "si") {
       precio = 40000;
       alert("Seleccionaste Buzo Wildwater. Precio: $" + precio);
       break;
-    case "pantalon vivor":
+    case "pantalon wide":
       precio = 60000;
-      alert("Seleccionaste Pantalon Vivor. Precio: $" + precio);
+      alert("Seleccionaste Pantalon Wide. Precio: $" + precio);
       break;
     case "bermuda lion":
       precio = 35000;
       alert("Seleccionaste Bermuda Lion. Precio: $" + precio);
       break;
-      case "gorra heineken":
+    case "gorra heineken":
       precio = 20000;
       alert("Seleccionaste Gorra Heineken. Precio: $" + precio);
       break;
