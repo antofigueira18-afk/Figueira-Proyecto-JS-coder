@@ -1,9 +1,9 @@
 class Producto {
   constructor(id, nombre, precio, stock) {
-    this.id = id,
-    this.nombre = nombre,
-    this.precio = precio,
-    this.stock = stock
+    ((this.id = id),
+      (this.nombre = nombre),
+      (this.precio = precio),
+      (this.stock = stock));
   }
 
   vender(cantidad) {
@@ -11,17 +11,13 @@ class Producto {
   }
 }
 
-const camisaBoxyFire = new Producto(1212, "Camisa Boxy Fire", 33000, 3)
-const chombaJairo = new Producto(1213, "Chomba Jairo", 25000, 7)
-const musculosaFrevik = new Producto(1214, "Músculosa Frevik", 15000, 15)
-const buzoWildwater = new Producto(1215, "Buzo Wildwater", 40000, 0)
-const pantalonWide = new Producto(1216, "Pantalón Wide", 60000, 5)
-const bermudaLion = new Producto(1217, "Bermuda Lion", 35000, 18)
-const gorraHeineken = new Producto(1218, "Gorra Heineken", 20000, 21)
-
-camisaBoxyFire.vender(2)
-
-console.log(camisaBoxyFire.stock)
+const camisaBoxyFire = new Producto(1212, "Camisa Boxy Fire", 33000, 3);
+const chombaJairo = new Producto(1213, "Chomba Jairo", 25000, 7);
+const musculosaFrevik = new Producto(1214, "Musculosa Frevik", 15000, 15);
+const buzoWildwater = new Producto(1215, "Buzo Wildwater", 40000, 0);
+const pantalonWide = new Producto(1216, "Pantalon Wide", 60000, 5);
+const bermudaLion = new Producto(1217, "Bermuda Lion", 35000, 18);
+const gorraHeineken = new Producto(1218, "Gorra Heineken", 20000, 21);
 
 const productos = [
   camisaBoxyFire,
@@ -30,26 +26,30 @@ const productos = [
   buzoWildwater,
   pantalonWide,
   bermudaLion,
-  gorraHeineken
+  gorraHeineken,
 ];
 
 function mostrarProductos() {
   for (const producto of productos) {
-  console.log("Detalles del producto: " + producto.nombre + " | Precio: $" + producto.precio);
-}
+    console.log(
+      "Detalles del producto: " +
+        producto.nombre +
+        " | Precio: $" +
+        producto.precio,
+    );
+  }
 }
 
 mostrarProductos();
 
 function encontrarProducto(nombreBuscado) {
   for (const producto of productos) {
-    if (producto.nombre === nombreBuscado) {
+    if (producto.nombre.toLowerCase() === nombreBuscado) {
       return producto;
     }
   }
 }
 
-let precio;
 let continuarComprando = "si";
 let totalUnidades = 0;
 let subtotal = 0;
@@ -59,66 +59,33 @@ function calcularSubtotal(precio, cantidad) {
   return precio * cantidad;
 }
 
-function actualizarStock(stockActual, cantidad) {
-  return stockActual - cantidad;
-}
-
 const calcularDescuento = (subtotal) => (subtotal * 20) / 100;
 
 while (continuarComprando === "si") {
   let compra = prompt("Ingrese su producto").toLowerCase();
   let productoEncontrado = encontrarProducto(compra);
 
-  switch (compra) {
-    case "camisa boxy fire":
-      precio = 33000;
-      alert("Seleccionaste Camisa Boxy Fire. Precio: $" + precio);
-      break;
-    case "chomba jairo":
-      precio = 25000;
-      alert("Seleccionaste Chomba Jairo. Precio: $" + precio);
-      break;
-    case "musculosa frevik":
-      precio = 15000;
-      alert("Seleccionaste Musculosa Frevik. Precio: $" + precio);
-      break;
-    case "buzo wildwater":
-      precio = 40000;
-      alert("Seleccionaste Buzo Wildwater. Precio: $" + precio);
-      break;
-    case "pantalon wide":
-      precio = 60000;
-      alert("Seleccionaste Pantalon Wide. Precio: $" + precio);
-      break;
-    case "bermuda lion":
-      precio = 35000;
-      alert("Seleccionaste Bermuda Lion. Precio: $" + precio);
-      break;
-    case "gorra heineken":
-      precio = 20000;
-      alert("Seleccionaste Gorra Heineken. Precio: $" + precio);
-      break;
-    default:
-      console.log("El producto ingresado no existe");
-  }
-
-  if (productoExiste && stocks[indiceProducto] > 0) {
+  if (productoEncontrado && productoEncontrado.stock > 0) {
+    alert(
+      "Seleccionaste: " + productoEncontrado.nombre + "\nCosto del producto: $" + productoEncontrado.precio);
     let cantidad = Number(prompt("¿Cuántas unidades desea comprar?"));
-    if (cantidad > 0 && cantidad <= stocks[indiceProducto]) {
+    if (cantidad > 0 && cantidad <= productoEncontrado.stock) {
+      alert ("Cantidad del producto agregado: " + cantidad)
       console.log("Producto agregado");
       totalUnidades = totalUnidades + cantidad;
-      subtotal = subtotal + calcularSubtotal(precio, cantidad);
-      stocks[indiceProducto] = actualizarStock(
-        stocks[indiceProducto],
-        cantidad,
-      );
+      subtotal = subtotal + calcularSubtotal(productoEncontrado.precio, cantidad);
+      productoEncontrado.vender(cantidad);
+      console.log(productoEncontrado.stock);
     } else {
-      console.log(
-        "Stock insuficiente. Unidades disponibles: " + stocks[indiceProducto],
-      );
+      console.log("Stock insuficiente. Unidades disponibles: " + productoEncontrado.stock);
+        alert("Stock insuficiente. Unidades disponibles: " + productoEncontrado.stock);
     }
-  } else if (productoExiste) {
+  } else if (productoEncontrado) {
     console.log("Producto agotado");
+    alert("Producto agotado");
+  } else {
+    console.log("El producto ingresado no existe");
+    alert("El producto ingresado no existe");
   }
 
   continuarComprando = prompt(
