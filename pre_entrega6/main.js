@@ -65,7 +65,8 @@ const nombresProductos = productosDisponibles.map((producto) => producto.nombre)
 console.log(nombresProductos)
 alert("Productos disponibles: " + nombresProductos.join(", "));
 }
-else {
+else { /* empty */ 
+  
 }
 
 while (continuarComprando === "si") {
