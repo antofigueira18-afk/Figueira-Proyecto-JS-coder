@@ -27,16 +27,19 @@
                 </div>
                 <div class="row my-4">
                     <div class="col-md-8 md:offset-2">
-                        <input id="nombre-producto" type="text" class="input-items" placeholder="Agregar producto"
+                        <input type="text" class="input-items" placeholder="Agregar producto"
                             aria-label="Example text with button addon" aria-describedby="button-addon">
-                        <input id="precio-producto" type="number" class="input-items" placeholder="Precio"
+                        <input type="number" class="input-items" placeholder="Precio"
                             aria-label="Example text with button addon" aria-describedby="button-addon">
-                        <button class="btn-outline theme-secondary input-group-btn" type="button"
-                            id="boton-agregar">Agregar</button>
+                        <button class="btn-outline theme-secondary input-group-btn boton-agregar" type="button"
+                            id="button-addon">Agregar</button>
                     </div>
                 </div>
                 <div class="row my-4">
-                    <div id="producto-agregado" class="col-md-8 md:offset-2"></div>
+                    <div class="col-md-8 md:offset-2">
+                        <p class="mensaje-error"></p>
+                        <div class="producto-agregado"></div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -47,7 +50,9 @@
 
     </footer>
 
-    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+        crossorigin="anonymous"></script>
 </body>
 
 </html>

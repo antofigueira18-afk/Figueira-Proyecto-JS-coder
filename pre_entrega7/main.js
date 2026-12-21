@@ -29,99 +29,60 @@ const productos = [
   gorraHeineken,
 ];
 
-function mostrarProductos() {
-  for (const producto of productos) {
-    console.log(
-      "Detalles del producto: " +
-        producto.nombre +
-        " | Precio: $" +
-        producto.precio,
-    );
-  }
-}
+const productosAgregados = [];
 
-mostrarProductos();
+const campoProductos = document.querySelectorAll(".input-items");
+const botonAgregar = document.querySelector(".boton-agregar");
+const contenedorProductos = document.querySelector(".producto-agregado");
+const mensajeError = document.querySelector(".mensaje-error");
 
-function encontrarProducto(nombreBuscado) {
-    return productos.find((producto) => producto.nombre.toLowerCase() === nombreBuscado);
-}
+const agregarProducto = () => {
+    let nombre = campoProductos[0].value.trim();
+    let precio = Number(campoProductos[1].value);
 
-let continuarComprando = "si";
-let totalUnidades = 0;
-let subtotal = 0;
-let descuento = 0;
-
-function calcularSubtotal(precio, cantidad) {
-  return precio * cantidad;
-}
-
-const calcularDescuento = (subtotal) => (subtotal * 20) / 100;
-
-let respuesta = prompt("¿Querés consultar el stock? si/no");
-if (respuesta === "si") {
-const productosDisponibles = productos.filter((producto) => producto.stock > 0)
-console.log(productosDisponibles)
-const nombresProductos = productosDisponibles.map((producto) => producto.nombre);
-console.log(nombresProductos)
-alert("Productos disponibles: " + nombresProductos.join(", "));
-}
-else { /* empty */ 
-  
-}
-
-while (continuarComprando === "si") {
-  let compra = prompt("Ingrese su producto").toLowerCase();
-  let productoEncontrado = encontrarProducto(compra);
-  console.log(productoEncontrado);
-
-  if (productoEncontrado && productoEncontrado.stock > 0) {
-    alert(
-      "Seleccionaste: " + productoEncontrado.nombre + "\nCosto del producto: $" + productoEncontrado.precio);
-    let cantidad = Number(prompt("¿Cuántas unidades desea comprar?"));
-    if (cantidad > 0 && cantidad <= productoEncontrado.stock) {
-      alert ("Cantidad del producto agregado: " + cantidad)
-      console.log("Producto agregado");
-      totalUnidades = totalUnidades + cantidad;
-      subtotal = subtotal + calcularSubtotal(productoEncontrado.precio, cantidad);
-      productoEncontrado.vender(cantidad);
-      console.log(productoEncontrado.stock);
-    } else {
-      console.log("Stock insuficiente. Unidades disponibles: " + productoEncontrado.stock);
-        alert("Stock insuficiente. Unidades disponibles: " + productoEncontrado.stock);
+    if (nombre === "" || campoProductos[1].value === "") {
+        mensajeError.textContent = "Por favor, completá todos los campos.";
+        return;
     }
-  } else if (productoEncontrado) {
-    console.log("Producto agotado");
-    alert("Producto agotado");
-  } else {
-    console.log("El producto ingresado no existe");
-    alert("El producto ingresado no existe");
-  }
-
-  continuarComprando = prompt(
-    "¿Desea agregar otro producto? (si/no)",
-  ).toLowerCase();
+    if (precio <= 0) {
+    mensajeError.textContent = "El precio debe ser mayor que cero.";
+    return;
 }
 
-if (totalUnidades >= 3) {
-  descuento = calcularDescuento(subtotal);
-  alert("¡Has obtenido un 20% de descuento!");
-} else {
-  console.log("No corresponde aplicar descuento");
-}
+    mensajeError.textContent = "";
 
-let totalPagar = subtotal - descuento;
+    const nuevoProducto = {
+        nombre: nombre,
+        precio: precio
+    };
 
-alert(
-  "RESUMEN DE COMPRA\n" +
-    "Artículos: " +
-    totalUnidades +
-    "\n" +
-    "Subtotal: $" +
-    subtotal +
-    "\n" +
-    "Descuento: $" +
-    descuento +
-    "\n" +
-    "Total a pagar: $" +
-    totalPagar,
-);
+    productosAgregados.push(nuevoProducto);
+};
+
+const renderizarProductos = () => {
+    let contenido = "";
+
+    productosAgregados.forEach((producto, indice) => {
+        contenido += `<div> <p>${producto.nombre} — $${producto.precio}</p> <button class="boton-eliminar" data-indice="${indice}">Eliminar Producto</button> </div>`;
+    });
+
+    contenedorProductos.innerHTML = contenido;
+
+    const botonesEliminar = document.querySelectorAll(".boton-eliminar");
+
+    botonesEliminar.forEach((boton) => {
+        boton.addEventListener("click", () => {
+            const indice = Number(boton.dataset.indice);
+            productosAgregados.splice(indice, 1);
+            renderizarProductos();
+        });
+    });
+};
+
+botonAgregar.addEventListener("click", () => {
+    agregarProducto();
+    renderizarProductos();
+    campoProductos[0].value = "";
+    campoProductos[1].value = "";
+});
+
